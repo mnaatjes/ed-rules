@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Deterministic AST package rule scanner (`tools/scan_package.py`), `tools/targets.yaml` registry, 1-to-1 Rule-to-Line mapping (`rules_scan.md` + `mapping.json`), and `--interactive` HitL mode.
+
+## [0.1.0] - 2026-12-23
+
 ### Added
 
 - Initial hexagonal repository scaffold via `python-hexagonal-template`.
