@@ -31,9 +31,9 @@ Adopting `ed-rules` across `ed-*` packages requires a deterministic, repeatable 
 
 ## 4. Decision Outcome
 
-1. **Tool Location:** `tools/scan_package.py` (stdlib `ast` only, excluded from `src/ed_rules/` wheel).
-2. **Target Resolution & Registry:** Reads a `targets.yaml` / `manifest.json` registry or `--repo <url> --ref <tag>`, shallow-cloning into `.local/vendor/<pkg>/<ref>` (gitignored).
-3. **Versioned Scan Output:** Writes HitL Markdown checklists + `RuleTableBuilder` skeletons to `.local/scans/<pkg>/<version>/rules_scan.md`.
+1. **Tool Location & CLI:** `tools/scan_package.py` (stdlib `ast` only, excluded from `src/ed_rules/` wheel) with CLI flags (`--target <name>`, `--all`, `--interactive` for HitL approval, progress indicators).
+2. **Separate YAML Registry (`tools/targets.yaml`):** Target packages (`name`, `repo` URL, `ref` tag) are declared in `tools/targets.yaml`—not `pyproject.toml`—and shallow-cloned into `.local/vendor/<pkg>/<ref>` (gitignored).
+3. **Versioned Scan Output & Rule-to-Line Mapping:** Writes HitL Markdown checklists, `RuleTableBuilder` skeletons, and a 1-to-1 **Rule-to-Line Mapping** (`rule_id` -> `file:line`, `function_name`, `evaluate_rules(...)` insertion line) to `.local/scans/<pkg>/<version>/rules_scan.md` and `mapping.json`.
 4. **Runtime Ownership:** Approved `RuleTable`s (`policies.py`) live inside each target `ed-*` package, never inside `ed-rules`.
 
 ## 5. Validation & Touchpoints
