@@ -21,3 +21,6 @@ dist/
 # IDEs
 .vscode/
 .idea/
+
+# Local scanner vendor & scan artifacts
+.local/
