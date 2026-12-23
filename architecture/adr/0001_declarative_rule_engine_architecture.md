@@ -37,6 +37,20 @@ Leaf `ed-*` packages (such as `ed-connector`) need a deterministic, testable way
 * **Core Port (`core/ports/`):** `DecisionObserver.on_decision(decision: Decision) -> None`.
 * **Use Case (`core/use_cases/`):** `evaluate_rules(ctx, table, observer=None) -> list[Decision]`.
 
+### Data-Model, Builder, and Consuming Package Placement
+
+* **`Decision` Data-Model:** Immutable `@dataclass(frozen=True, slots=True)` with `policy: str` (`"<namespace>.<rule_id>"`), `matched: bool`, and `reason: str`.
+* **`RuleTableBuilder`:** Fluent builder validating `INV-RUL-NS-01`, `INV-RUL-ID-01`, and `INV-RUL-FN-01` at build time:
+  ```python
+  RULES = (
+      RuleTableBuilder("ed_connector")
+      .rule("vip_discount", "order_gt_100", lambda ctx: ctx.total > 100 and ctx.is_vip)
+      .rule("bulk_discount", "qty_gte_10", lambda ctx: ctx.item_count >= 10)
+      .build()
+  )
+  ```
+* **Consuming `ed-*` Package Placement:** Package-local `RuleTable`s are declared in `core/domain/policies.py` (`INV-RUL-HEX-02`). Use cases or driving adapters call `evaluate_rules(ctx, RULES, observer=observer)` at decision points—`policies.py` never imports or calls `DecisionObserver` directly.
+
 ### Enforced Invariants
 
 | ID | Rule |
